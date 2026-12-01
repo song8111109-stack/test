@@ -1,32 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>게임 Cut - 목록 및 통계</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans KR', sans-serif; }
-    body { background-color: #f5f6fa; display: flex; justify-content: center; min-height: 100vh; padding: 20px; }
-    .container { background: white; width: 100%; max-width: 400px; padding: 25px 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-    h2 { color: #2c3e50; font-size: 20px; margin-bottom: 15px; text-align: center; }
-    
-    /* 통계 영역 */
-    .stat-card { background: #ebf5fb; border-left: 5px solid #3498db; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
-    .stat-card h3 { font-size: 14px; color: #566573; margin-bottom: 5px; }
-    .stat-card p { font-size: 22px; font-weight: bold; color: #2980b9; }
-
-    /* 검색 영역 */
-    .search-box { margin-bottom: 15px; }
-    .search-box input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
-
-    /* 테이블 영역 */
-    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
-    th, td { border-bottom: 1px solid #eee; padding: 10px 5px; text-align: center; word-break: break-all; }
-    th { background-color: #f8f9fa; color: #333; }
-    
-    .link-btn { display: block; text-align: center; margin-top: 10px; color: #3498db; text-decoration: none; font-size: 14px; font-weight: bold; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>목록</title>
 <style data-studio="css">
-:root{--st-accent:#e2557a}
+:root{--st-accent:#39ff88}
 .st-nav{position:sticky;top:0;z-index:50;width:100%;box-sizing:border-box;background:#fff;background:rgba(255,255,255,.93);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,.08)}
 .st-nav-in{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px;max-width:960px;margin:0 auto}
 .st-nav-a{display:inline-block;padding:8px 14px;border-radius:999px;text-decoration:none;color:#333;font-weight:700;font-size:15px;line-height:1.2}
@@ -169,84 +147,34 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
 .st-editing .st-prev,.st-editing .st-next{display:none}
 .st-editing dialog.st-modal{display:block;position:static;margin:12px auto;outline:2px dashed rgba(0,0,0,.25)}
 .st-editing .st-embed iframe{pointer-events:none}
-</style></head>
-<body>
-  <div class="container">
-    <button class="st-btn" type="button" data-st="dark">🌙 다크 모드</button>
-    <h2>📊 기록 목록 &amp; 통계</h2>
-
-    <!-- 통계 기능 -->
-    <div class="stat-card">
-      <h3>누적 게임 시간 통계</h3>
-      <p id="totalTime">0 시간</p>
+</style>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap");body{margin:0;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}main{max-width:760px;margin:0 auto;padding:20px 14px 40px}*{box-sizing:border-box}img{max-width:100%}body.tp-neon{background:#0b0b16;color:#e6e6ff;font-family:"Noto Sans KR",sans-serif}
+.tp-neon .st-h{font-family:"Do Hyeon",sans-serif;font-weight:400;letter-spacing:1px;color:#fff;text-shadow:0 0 12px var(--st-accent)}
+.tp-neon .st-hero{background:radial-gradient(circle at 50% 0,#1d1d4a,#0b0b16 70%);border:1px solid var(--st-accent);border-radius:18px;box-shadow:0 0 24px color-mix(in srgb,var(--st-accent) 45%,transparent)}
+.tp-neon .st-hero .st-h{font-size:2.6rem;letter-spacing:6px}
+.tp-neon .st-card{background:#14142a;border:1px solid color-mix(in srgb,var(--st-accent) 70%,#000);box-shadow:0 0 14px color-mix(in srgb,var(--st-accent) 30%,transparent);color:#e6e6ff}
+.tp-neon .st-btn{background:transparent;border:2px solid var(--st-accent);color:var(--st-accent)!important;box-shadow:0 0 14px color-mix(in srgb,var(--st-accent) 50%,transparent);text-shadow:0 0 8px var(--st-accent)}
+.tp-neon .tp-stat{margin:10px 0}.tp-neon .tp-stat span{display:block;font-size:.9rem;margin-bottom:4px}
+.tp-neon .tp-stat div{height:12px;border-radius:8px;background:#222244;overflow:hidden}.tp-neon .tp-stat i{display:block;height:100%;background:var(--st-accent);box-shadow:0 0 10px var(--st-accent)}
+.tp-neon .st-foot{color:#8888bb}
+</style>
+</head>
+<body class="tp-neon">
+<main>
+  
+  <h1 class="st-h">목록</h1>
+  <section class="st-sec st-dlist" data-st="dlist" data-tab="내 데이터" data-api="https://script.google.com/macros/s/AKfycbxmswbACWsLVhzOSUInih7ZmRM4F0QfyjV1JZN21cxj7Ag_QxUILPemYGw3Av9YIzSN/exec" data-show="이름,내용,createdAt" data-view="card" data-sort="createdAt" data-desc="1" data-limit="20">
+    <div class="st-dl-top">
+      <h2 class="st-h">기록 목록</h2>
+      <button class="st-dl-rf" type="button">↻ 새로고침</button>
     </div>
-
-    <!-- 검색 기능 -->
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="할 일 키워드 검색..." onkeyup="filterRecords()">
-    </div>
-
-    <!-- 조회 기능 -->
-    <table>
-      <thead>
-        <tr>
-          <th>날짜</th>
-          <th>게임시간</th>
-          <th>할 일</th>
-        </tr>
-      </thead>
-      <tbody id="recordTableBody">
-      </tbody>
-    </table>
-
-    <a href="input.html" class="link-btn">+ 새 기록 작성하기</a>
-    <a href="index.html" class="link-btn" style="color: #7f8c8d; font-weight: normal;">홈으로 이동</a>
-  </div>
-
-  <script>
-    let allRecords = [];
-
-    function loadRecords() {
-      allRecords = JSON.parse(localStorage.getItem('gameCutRecords') || '[]');
-      renderTable(allRecords);
-      calculateStats(allRecords);
-    }
-
-    function renderTable(records) {
-      const tbody = document.getElementById('recordTableBody');
-      tbody.innerHTML = '';
-
-      if (records.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="3">저장된 기록이 없습니다.</td></tr>';
-        return;
-      }
-
-      records.forEach(rec => {
-        const row = `<tr>
-          <td>${rec.date}</td>
-          <td>${rec.gameTime}시간</td>
-          <td>${rec.todo}</td>
-        </tr>`;
-        tbody.innerHTML += row;
-      });
-    }
-
-    // 총 게임 시간 계산 (통계 기능)
-    function calculateStats(records) {
-      const total = records.reduce((sum, rec) => sum + Number(rec.gameTime), 0);
-      document.getElementById('totalTime').innerText = `${total} 시간`;
-    }
-
-    // 검색 기능
-    function filterRecords() {
-      const keyword = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = allRecords.filter(rec => rec.todo.toLowerCase().includes(keyword));
-      renderTable(filtered);
-    }
-
-    window.onload = loadRecords;
-  </script>
-
+    <div class="st-dl-out" aria-live="polite"></div>
+  </section>
+  <a class="st-btn" href="input.html" style="position: relative; left: 23.6%; top: 101px; z-index: 5;">홈으로 이동<br></a>
+  <a class="st-btn" href="input.html" style="position: relative; left: 35.9%; top: 108px; z-index: 5;">입력으로 이동<br></a>
+  
+</main>
 
 <script data-studio="js">
 (function () {
