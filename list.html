@@ -158,6 +158,17 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
 .tp-neon .tp-stat{margin:10px 0}.tp-neon .tp-stat span{display:block;font-size:.9rem;margin-bottom:4px}
 .tp-neon .tp-stat div{height:12px;border-radius:8px;background:#222244;overflow:hidden}.tp-neon .tp-stat i{display:block;height:100%;background:var(--st-accent);box-shadow:0 0 10px var(--st-accent)}
 .tp-neon .st-foot{color:#8888bb}
+
+/* ▼ [수정됨 1] 네온 테마에 맞게 목록 카드 배경과 글자색 추가 ▼ */
+.tp-neon .st-dl-i {
+  background: #14142a;
+  color: #e6e6ff;
+  border: 1px solid color-mix(in srgb, var(--st-accent) 60%, #000);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--st-accent) 20%, transparent);
+}
+.tp-neon .st-dl-i .st-k { color: var(--st-accent); }
+.tp-neon .st-dl-i .st-sm { color: #a0a0d0; margin-top: 6px; }
+/* ▲ [수정됨 1] 끝 ▲ */
 </style>
 </head>
 <body class="tp-neon">
@@ -170,8 +181,8 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
 </nav>
 
 <main>
-  
   <h1 class="st-h">목록</h1>
+  <!-- ▼ [수정됨 2] 맨 끝의 data-mine="" 속성 제거 ▼ -->
   <section class="st-sec st-dlist" data-st="dlist" data-tab="내 데이터" data-api="https://script.google.com/macros/s/AKfycbxmswbACWsLVhzOSUInih7ZmRM4F0QfyjV1JZN21cxj7Ag_QxUILPemYGw3Av9YIzSN/exec" data-show="이름,내용,createdAt" data-view="card" data-sort="createdAt" data-desc="1" data-limit="20">
     <div class="st-dl-top">
       <h2 class="st-h">기록 목록</h2>
@@ -179,9 +190,6 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
     </div>
     <div class="st-dl-out" aria-live="polite"></div>
   </section>
-  
-  
-  
 </main>
 
 <script data-studio="js">
@@ -304,7 +312,25 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
         if (fcol) { fbox = mk('div', 'st-dl-f'); ctl.appendChild(fbox); }
       }
       var rf = L.querySelector('.st-dl-rf'); if (rf) rf.addEventListener('click', function () { load(); });
-      function val(r, c) { var v = r[c]; if (v == null || v === '') return ''; return stars.indexOf(c) >= 0 && !isNaN(+v) ? starStr(v) : String(v); }
+
+      // ▼ [수정됨 3] 작성 시간(createdAt)을 'YYYY-MM-DD HH:MM' 형태로 보기 좋게 변환 ▼
+      function val(r, c) {
+        var v = r[c];
+        if (v == null || v === '') return '';
+        if (c === 'createdAt') {
+          var d = new Date(v);
+          if (!isNaN(d.getTime())) {
+            return d.getFullYear() + '-' +
+              String(d.getMonth() + 1).padStart(2, '0') + '-' +
+              String(d.getDate()).padStart(2, '0') + ' ' +
+              String(d.getHours()).padStart(2, '0') + ':' +
+              String(d.getMinutes()).padStart(2, '0');
+          }
+        }
+        return stars.indexOf(c) >= 0 && !isNaN(+v) ? starStr(v) : String(v);
+      }
+      // ▲ [수정됨 3] 끝 ▲
+
       function tokOf(r) { var tk = ''; try { tk = localStorage.getItem('st-tok-' + tab + '-' + r.id) || ''; } catch (x) {} return base && !EDIT ? tk : ''; }
       function delBtn(r, tk) {
         var d = mk('button', 'st-del', '삭제'); d.type = 'button'; var armed = false;
